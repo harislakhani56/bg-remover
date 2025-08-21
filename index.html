@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Background Remover</title>
+</head>
+<body>
+  <h2>Upload Image</h2>
+  <input type="file" id="file" accept="image/*">
+  <button onclick="removeBG()">Remove Background</button>
+  <br><br>
+  <img id="result" style="max-width:300px">
+
+  <script>
+    async function removeBG() {
+      const file = document.getElementById("file").files[0];
+      if (!file) return alert("Select image first!");
+
+      const form = new FormData();
+      form.append("image_file", file);
+
+      const res = await fetch("/api/remove", { method: "POST", body: form });
+      const blob = await res.blob();
+      document.getElementById("result").src = URL.createObjectURL(blob);
+    }
+  </script>
+</body>
+</html>
